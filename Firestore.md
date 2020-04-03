@@ -30,13 +30,72 @@ For Germany the country code is `de`. Thus the path to all data based in Germany
 
 ## Order collection
 
+The `order` collection stores the orders that have been made via our Twilio bot. It is a sub-collection of a locale document.
+
+### Document structure
+
 TBD
+
+### Example
+
+An example document could look like this (JSON representation of the data):
+```
+{
+  "type": "groceries",
+  "urgency": "today",
+  "name": "Jane Doe",
+  "phone_number": "+49123456789",
+  "address": {
+    "street": "Adalbertstraße",
+    "house_number": "5a",
+    "zip": "36039",
+    "city": "Fulda"
+  },
+  "location": {
+    "gps": [50.55856° N, 9.676204° E],
+    "geohash": "u0yzs5vuzys"
+  },
+  "extras": {
+    "car_necessary": true,
+    "prescription": false
+  },
+  "status": "in_progress",
+  "account_id": "abcdefghi",
+  "log": [
+    {
+      "timestamp": 2020-04-01 14:23:44,
+      "account_id": "twilio",
+      "message": "created"
+    }, {
+      "timestamp": 2020-04-01 15:19:21,
+      "account_id": "abcdefghi",
+      "message": "assigned"
+    }
+  ]
+}
+```
 
 ## Feedback collection
 
 TBD
 
+### Document structure
+
+TBD
+
+### Example
+
+TBD
+
 ## Account collection
+
+TBD
+
+### Document structure
+
+TBD
+
+### Example
 
 TBD
 
