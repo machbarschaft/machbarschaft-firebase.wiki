@@ -6,7 +6,7 @@ Most of the data stored is linked to the locale (country) that it was generated 
 
 As a general naming scheme for all collections, documents and fields we use the all_lower_case scheme where multiple words are separated by an underscore.
 
-Each of the collections in our Firestore database has its own section below explaining its content and document structure. Since a NoSQL database does not enforce the structure of its data, all clients working with the database must ensure that they stick to the structures defined below.
+Each of the collections in our Firestore database has its own section below explaining its content. The structure of each document within a collection is defined by naming the key of a field, as well as its type and an explanation of how to interpret the contents of the field. Since a NoSQL database does not enforce the structure of its data, all clients working with the database must ensure that they stick to the structures defined below.
 
 ## Locale collection
 
