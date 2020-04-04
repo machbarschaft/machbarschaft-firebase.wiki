@@ -37,46 +37,46 @@ Each order also has a sub-collection to store a log.
 
 The data stored in an order document has the following fields.
 
-* `type` *(String)*  
+* `type` *(string)*  
   The type defines what kind of order this is. There is a set of predefined types that all clients should be aware of: `medicine`, `groceries`, `other`. All other string values should be interpreted as `other` to allow future expansion of this list.
-* `urgency` *(String)*  
+* `urgency` *(string)*  
   The urgency defines how fast an order should be handled. There is a set of predefined values that all clients should be aware of: `asap`, `today`, `tomorrow`. Any other values are not allowed. If there are other values regardless, they should be interpreted as the least urgent type.
-* `name` *(String)*  
+* `name` *(string)*  
   The complete name of the caller.
-* `phone_number` *(String)*  
+* `phone_number` *(string)*  
   The phone number of the caller. This number has to be internationally valid and thus has to include the country based prefix (e.g. +49 for Germany).
-* `address` *(Map)*  
+* `address` *(map)*  
   The address map contains all information about the address of the caller.
-  * `street` *(String)*  
+  * `street` *(string)*  
     The name of the street of the address. This is an UTF-8 encoded string.
-  * `house_number` *(String)*  
+  * `house_number` *(string)*  
     The house number of the address. This is an UTF-8 encoded string. Numbers are not sufficient here, since there are house numbers that contain letters.
-  * `zip` *(String)*  
+  * `zip` *(string)*  
     The postal code of the city in the address. This is an UTF-8 encoded string. Numbers are not sufficient here, since there are zip codes that start with a 0.
-  * `city` *(String)*  
+  * `city` *(string)*  
     The name of the city in the address. This is an UTF-8 encoded string.
-* `location` *(Map)*  
+* `location` *(map)*  
   The location map contains all information about the location that the order is needed at.
-  * `gps` *(GeoPoint)*  
+  * `gps` *(geopoint)*  
     These are the GPS coordinates that correspond to the callers address. They are used to display the order on the map.
-  * `geohash` *(String)*  
+  * `geohash` *(string)*  
     The [geohash](https://en.wikipedia.org/wiki/Geohash) of the GPS coordinates. These are required to efficiently request orders from the database based on the users current location.
-* `extras` *(Map)*  
+* `extras` *(map)*  
   The extras map contains additional information about the order. The exact values given in the map depend on the type of the order. All clients should make sure to implement default states for the fields given in this map, as they might not always be given.
-  * `car_necessary` *(Boolean)*  
+  * `car_necessary` *(boolean)*  
     Defines whether a car is necessary, or at least recommended to execute the order. Assume `false` if this field is missing.
-  * `prescription` *(Boolean)*  
+  * `prescription` *(boolean)*  
     Defines whether the user has to get a prescription from the caller before executing the order. Assume `false` if this field is missing.
-* `raw` *(Map)*  
+* `raw` *(map)*  
   This map contains the raw data that have been gathered by the bot. They are only for debug purposes and should not be used by the apps.
-* `status` *(String)*  
+* `status` *(string)*  
   The status of the order. There is a set of predefined stati:
   * `open`: The order is open for users to execute.
   * `in_progress`: A user is currently executing the order.
   * `closed`: The order has been executed. The caller no longer needs help.
   * `invalid`: There are some inconclusive data, or there was an error while processing the bots data. Clients should not display orders with this state
   * Any other string values are not allowed. If however there are other values, they should be interpreted as `invalid`.
-* `account_id` *(String)*  
+* `account_id` *(string)*  
   The id of the account of the user that is currently executing the order. This field is only valid while `status == in_progress`.
 
 ### Example
@@ -117,11 +117,11 @@ The log documents are named based on the time that they have been created to ens
 
 The documents stored in the log collection each represent a single log message with the following fields.
 
-* `timestamp` *(Timestamp)*  
+* `timestamp` *(timestamp)*  
   The time at which the log message has been generated. Should there be an inconsistency between this field and the name of the document, then this field is the definitive timestamp.
-* `account_id` *(String)*  
+* `account_id` *(string)*  
   The id of the account that caused the action. If the action was not performed by a user, a string representative for the entity that made the change is used. For the twilio bot this strings would be set to `twilio`.
-* `message` *(String)*  
+* `message` *(string)*  
   The actual content of the log message. It defines which kind of action has been performed on the order. There is a predefined set of actions:
   * `created`: The order has been created (this will only be done by the bot).
   * `assigned`: A user has accepted the order and thus the order has been assigned to that user.
@@ -143,15 +143,36 @@ An example document `/locale/de/order/abcdefgHijk5mnopqrsT/log/1585743824590` co
 
 ## Feedback collection
 
-TBD
+The `feedback` collection stores feedback that has been given via the bot. As its contents are country based, it is a sub-collection of a locale document. The name of the documents are auto generated by firebase.
 
 ### Document structure
 
-TBD
+Each document contains the information about a single feedback recording. It has the following fields.
+
+* `phone_number` *(string)*  
+  The complete phone number of the caller that gave the feedback. The phone number has to be interntationally valid and thus has to include the country based prefix.
+* `timestamp` *(timestamp)*  
+  The timestamp at which the feedback was recorded.
+* `recording` *(map)*  
+  The recording map contains all information about the recording itself.
+  * `duration` *(number)*  
+    The duration of the recording in seconds.
+  * `url` *(string)*  
+  	The url at which the recording can be found.
 
 ### Example
 
-TBD
+An exampe document `/locale/de/feedback/AbCDEfgh1j43mNOp0rst` for a feed back recorded by the german bot could look like this (JSON represenation of the data):
+```
+{
+  "phone_number": "+49123456789",
+  "timestamp": 2020-04-01 22:45:03,
+  "recording": {
+  	"duration": 21.4,
+  	"url": "https://api.twilio.com/machbarschaft/recording.mp3"
+  }
+}
+```
 
 ## Account collection
 
