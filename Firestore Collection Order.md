@@ -1,5 +1,3 @@
-## Order collection
-
 |     |     |
 | --- | --- |
 | Name | `order` |

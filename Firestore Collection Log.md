@@ -1,5 +1,3 @@
-## Log collection
-
 |     |     |
 | --- | --- |
 | Name | `log` |

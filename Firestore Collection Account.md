@@ -1,5 +1,3 @@
-## Account collection
-
 |     |     |
 | --- | --- |
 | Name | `account` |

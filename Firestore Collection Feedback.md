@@ -1,5 +1,3 @@
-## Feedback collection
-
 |     |     |
 | --- | --- |
 | Name | `feedback` |

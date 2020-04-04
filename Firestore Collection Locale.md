@@ -1,5 +1,3 @@
-## Locale collection
-
 |     |     |
 | --- | --- |
 | Name | `locale` |
