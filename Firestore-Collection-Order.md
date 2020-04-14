@@ -48,10 +48,15 @@ The data stored in an order document has the following fields.
   * `open`: The order is open for users to execute.
   * `in_progress`: A user is currently executing the order.
   * `closed`: The order has been executed. The caller no longer needs help.
+  * `incomplete`: The order is in creation and missing some input from the user.
   * `invalid`: There are some inconclusive data, or there was an error while processing the bots data. Clients should not display orders with this state
   * Any other string values are not allowed. If however there are other values, they should be interpreted as `invalid`.
 * `account_id` *(string)*  
   The id of the account of the user that is currently executing the order. This field is only valid while `status == in_progress`.
+* `privacy_agreed` *(boolean)* 
+  Flag is true if the user gave his consent on phone.
+* `privacy_agreed` *(created)*
+  Firestore Timestamp of creation in order to filter.
 
 ### Example
 
@@ -77,6 +82,8 @@ An example document `/locale/de/order/abcdefgHijk5mnopqrsT` could look like this
     "prescription": false
   },
   "status": "in_progress",
-  "account_id": "abcdefghi6KLmn0pqrst"
+  "account_id": "abcdefghi6KLmn0pqrst",
+  "privacy_agreed": true,
+  "created": Timestamp { _seconds: 1586802230, _nanoseconds: 279000000 }
 }
 ```
