@@ -27,7 +27,7 @@ The documents stored in the log collection each represent a single log message w
 
 ### Example
 
-An example document `/locale/de/order/abcdefgHijk5mnopqrsT/log/1585743824590` could look like this (JSON representation of the data):
+An example document `/order/abcdefgHijk5mnopqrsT/log/1585743824590` could look like this (JSON representation of the data):
 ```
 {
   "timestamp": 2020-04-01 14:23:44,
